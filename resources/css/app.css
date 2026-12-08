@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+    --sp-bg: #f6f3eb;
+    --sp-surface: #ffffff;
+    --sp-surface-alt: #ece7da;
+    --sp-border: #d8d1c2;
+    --sp-ink: #161e1a;
+    --sp-ink-muted: #47544d;
+    --sp-forest: #1a3a2b;
+    --sp-forest-ink: #f6f3eb;
+    --sp-accent: #13794b;
+    --sp-accent-hover: #0f623d;
+    --sp-accent-ink: #ffffff;
+    --sp-accent-text: #106940;
+    --sp-accent-soft: #e6f4ec;
+    --sp-warn-text: #925306;
+    --sp-warn-bg: #fdf4e3;
+    --sp-warn-border: #ebd1a0;
+    --sp-error-text: #b42318;
+    --sp-error-bg: #fef3f2;
+    --sp-error-border: #f4c7c3;
+}
+
+.dark {
+    --sp-bg: #101614;
+    --sp-surface: #18211e;
+    --sp-surface-alt: #202b27;
+    --sp-border: #2e3c36;
+    --sp-ink: #f2efe7;
+    --sp-ink-muted: #b1beb8;
+    --sp-forest: #132b20;
+    --sp-forest-ink: #f2efe7;
+    --sp-accent: #2cb174;
+    --sp-accent-hover: #38c684;
+    --sp-accent-ink: #071a11;
+    --sp-accent-text: #58d69b;
+    --sp-accent-soft: #143225;
+    --sp-warn-text: #f0b04c;
+    --sp-warn-bg: #2d2212;
+    --sp-warn-border: #5b431e;
+    --sp-error-text: #f97066;
+    --sp-error-bg: #311817;
+    --sp-error-border: #682b27;
+}
+
+@layer base {
+    html {
+        background-color: var(--sp-bg);
+        color: var(--sp-ink);
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        min-height: 100dvh;
+        background-color: var(--sp-bg);
+        color: var(--sp-ink);
+        overflow-x: hidden;
+        padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 48rem) {
+        body {
+            padding-bottom: 0;
+        }
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    [role='tab']:not([aria-disabled='true']),
+    [role='switch']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--sp-accent-text);
+        outline-offset: 2px;
+    }
+}
+
+.sp-heading-display {
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+.sp-heading-section {
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+}
+
+.sp-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Viewfinder corner brackets motif used for active optical inspection surfaces */
+.sp-viewfinder-frame {
+    position: relative;
+}
+
+.sp-viewfinder-frame::before,
+.sp-viewfinder-frame::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--sp-accent-text);
+    pointer-events: none;
+}
+
+.sp-viewfinder-frame::before {
+    top: 10px;
+    left: 10px;
+    border-top: 2px solid var(--sp-accent-text);
+    border-left: 2px solid var(--sp-accent-text);
+}
+
+.sp-viewfinder-frame::after {
+    bottom: 10px;
+    right: 10px;
+    border-bottom: 2px solid var(--sp-accent-text);
+    border-right: 2px solid var(--sp-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

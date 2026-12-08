@@ -71,15 +71,27 @@
                 <div class="overflow-hidden rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)]">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sp-border)] bg-[var(--sp-surface-alt)]/60 px-4 py-2.5">
                         <span class="font-mono text-xs font-semibold text-[var(--sp-ink)]">SCAN #{{ $scan->id }}</span>
-                        @if ($hasBbox)
-                            <button
-                                type="button"
-                                id="btn-toggle-bbox"
-                                aria-pressed="true"
-                                class="inline-flex min-h-11 items-center rounded border border-[var(--sp-border)] bg-[var(--sp-surface)] px-3 text-xs font-semibold text-[var(--sp-ink)] hover:bg-[var(--sp-surface-alt)]"
-                            >
-                                Hide Bounding Box
-                            </button>
+                        @if ($isDetected)
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    data-confidence-toggle
+                                    aria-pressed="false"
+                                    class="inline-flex min-h-11 items-center rounded border border-[var(--sp-border)] bg-[var(--sp-surface)] px-3 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)]"
+                                >
+                                    Show Confidence
+                                </button>
+                                @if ($hasBbox)
+                                    <button
+                                        type="button"
+                                        id="btn-toggle-bbox"
+                                        aria-pressed="true"
+                                        class="inline-flex min-h-11 items-center rounded border border-[var(--sp-border)] bg-[var(--sp-surface)] px-3 text-xs font-semibold text-[var(--sp-ink)] hover:bg-[var(--sp-surface-alt)]"
+                                    >
+                                        Hide Bounding Box
+                                    </button>
+                                @endif
+                            </div>
                         @endif
                     </div>
 
@@ -147,7 +159,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <h1 class="sp-heading-section break-words font-bold text-[var(--sp-ink)]">{{ $plastic->full_name }}</h1>
-                                        <p class="sp-tabular mt-1 font-mono text-sm font-medium text-[var(--sp-accent-text)]">
+                                        <p data-confidence-display class="sp-tabular mt-1 font-mono text-sm font-medium text-[var(--sp-accent-text)]">
                                             Confidence: {{ $pct }}% ({{ number_format($scan->confidence, 2) }})
                                         </p>
                                     </div>

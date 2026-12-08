@@ -22,6 +22,9 @@
                 if (saved === 'dark' || (!saved && prefersDark)) {
                     document.documentElement.classList.add('dark');
                 }
+                if (localStorage.getItem('sortplast_show_confidence') === 'true') {
+                    document.documentElement.setAttribute('data-show-confidence', 'true');
+                }
             } catch (e) {}
         })();
     </script>

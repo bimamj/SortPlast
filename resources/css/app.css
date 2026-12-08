@@ -120,6 +120,10 @@
     font-variant-numeric: tabular-nums;
 }
 
+:where(html:not([data-show-confidence='true'])) [data-confidence-display] {
+    display: none !important;
+}
+
 /* Viewfinder corner brackets motif used for active optical inspection surfaces */
 .sp-viewfinder-frame {
     position: relative;

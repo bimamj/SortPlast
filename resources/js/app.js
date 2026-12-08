@@ -1,6 +1,62 @@
 const THEME_KEY = 'sortplast_theme';
+const CONFIDENCE_KEY = 'sortplast_show_confidence';
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+function isConfidenceVisible() {
+    return document.documentElement.getAttribute('data-show-confidence') === 'true';
+}
+
+function initConfidenceToggle() {
+    const toggleBtns = Array.from(document.querySelectorAll('[data-confidence-toggle]'));
+    if (!toggleBtns.length) {
+        return;
+    }
+
+    const baseBgMap = new Map();
+    toggleBtns.forEach((btn) => {
+        const defaultBg = btn.classList.contains('bg-[var(--sp-bg)]')
+            ? 'bg-[var(--sp-bg)]'
+            : 'bg-[var(--sp-surface)]';
+        baseBgMap.set(btn, defaultBg);
+    });
+
+    const syncButtons = (visible) => {
+        toggleBtns.forEach((btn) => {
+            const defaultBg = baseBgMap.get(btn) || 'bg-[var(--sp-surface)]';
+            btn.setAttribute('aria-pressed', String(visible));
+            btn.textContent = visible ? 'Hide Confidence' : 'Show Confidence';
+            btn.classList.toggle('border-[var(--sp-accent-text)]', visible);
+            btn.classList.toggle('bg-[var(--sp-accent-soft)]', visible);
+            btn.classList.toggle('text-[var(--sp-accent-text)]', visible);
+            btn.classList.toggle('ring-1', visible);
+            btn.classList.toggle('ring-[var(--sp-accent-text)]', visible);
+            btn.classList.toggle('border-[var(--sp-border)]', !visible);
+            btn.classList.toggle(defaultBg, !visible);
+            btn.classList.toggle('text-[var(--sp-ink)]', !visible);
+        });
+    };
+
+    syncButtons(isConfidenceVisible());
+
+    toggleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const next = !isConfidenceVisible();
+            if (next) {
+                document.documentElement.setAttribute('data-show-confidence', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-show-confidence');
+            }
+            try {
+                window.localStorage.setItem(CONFIDENCE_KEY, next ? 'true' : 'false');
+            } catch (e) {
+                // Keep session toggle working even if localStorage is restricted.
+            }
+            syncButtons(next);
+            window.dispatchEvent(new CustomEvent('sortplast:confidence-change', { detail: { visible: next } }));
+        });
+    });
+}
 
 function getPlasticsCatalog() {
     return window.__SORTPLAST_PLASTICS__ || {};
@@ -601,7 +657,9 @@ function initScanDetailsPage() {
         ctx.lineWidth = 3;
         ctx.strokeRect(rx, ry, rw, rh);
 
-        const labelText = `${label} ${Math.round(confidence * 100)}%`;
+        const labelText = isConfidenceVisible()
+            ? `${label} ${Math.round(confidence * 100)}%`
+            : label;
         ctx.font = '600 12px "IBM Plex Mono", monospace';
         const textWidth = ctx.measureText(labelText).width;
         const tagY = Math.max(0, ry - 24);
@@ -617,6 +675,7 @@ function initScanDetailsPage() {
     }
     imgEl.addEventListener('load', drawOverlay);
     window.addEventListener('resize', drawOverlay);
+    window.addEventListener('sortplast:confidence-change', drawOverlay);
 
     if (toggleBboxBtn) {
         toggleBboxBtn.addEventListener('click', () => {
@@ -688,6 +747,7 @@ function initAccountPage() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
+    initConfidenceToggle();
     initInlineDeleteControls();
     initHomePage();
     initScanPage();

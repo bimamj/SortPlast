@@ -72,11 +72,23 @@ class ScanIntegrationTest extends TestCase
         $details->assertStatus(200)
             ->assertSee('Polyethylene Terephthalate')
             ->assertSee('How to Dispose Properly')
-            ->assertSee('[120, 95, 310, 285]');
+            ->assertSee('[120, 95, 310, 285]')
+            ->assertSee('data-confidence-display', false)
+            ->assertSee('data-confidence-toggle', false)
+            ->assertSee('Show Confidence');
 
         $history = $this->actingAs($user)->get('/history?type=PET');
         $history->assertStatus(200)
-            ->assertSee('Polyethylene Terephthalate');
+            ->assertSee('Polyethylene Terephthalate')
+            ->assertSee('data-confidence-display', false)
+            ->assertSee('data-confidence-toggle', false)
+            ->assertSee('Show Confidence');
+
+        $home = $this->actingAs($user)->get('/');
+        $home->assertStatus(200)
+            ->assertSee('data-confidence-display', false)
+            ->assertSee('data-confidence-toggle', false)
+            ->assertSee('Show Confidence');
     }
 
     public function test_no_detection_response_saves_not_found_record(): void

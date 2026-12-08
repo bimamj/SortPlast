@@ -66,9 +66,19 @@
             </button>
         </form>
 
-        <p class="sp-tabular font-mono text-xs text-[var(--sp-ink-muted)]">
-            {{ $scans->total() }} {{ $scans->total() === 1 ? 'record' : 'records' }}
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+            <button
+                type="button"
+                data-confidence-toggle
+                aria-pressed="false"
+                class="inline-flex min-h-11 items-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] px-3.5 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)]"
+            >
+                Show Confidence
+            </button>
+            <p class="sp-tabular font-mono text-xs text-[var(--sp-ink-muted)]">
+                {{ $scans->total() }} {{ $scans->total() === 1 ? 'record' : 'records' }}
+            </p>
+        </div>
     </section>
 
     @if ($scans->isEmpty())
@@ -124,7 +134,7 @@
                                 <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold {{ $isDetected ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'bg-[var(--sp-warn-bg)] text-[var(--sp-warn-text)]' }}">
                                     {{ $isDetected ? '#' . $scan->plasticType->resin_number . ' ' . $scan->plasticType->code : 'Not Detected' }}
                                 </span>
-                                <span class="sp-tabular font-mono text-xs text-[var(--sp-ink-muted)]">{{ $pct }}%</span>
+                                <span data-confidence-display class="sp-tabular font-mono text-xs text-[var(--sp-ink-muted)]">{{ $pct }}%</span>
                             </div>
                             <h2 class="mt-2.5 text-sm font-bold text-[var(--sp-ink)]">
                                 {{ $isDetected ? $scan->plasticType->full_name : 'No sign detected' }}

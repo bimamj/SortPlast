@@ -156,12 +156,24 @@
                 </h2>
                 <p class="text-sm text-[var(--sp-ink-muted)]">Last 5 inspected packaging items.</p>
             </div>
-            <a
-                href="{{ route('history.index') }}"
-                class="inline-flex min-h-11 items-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-4 text-sm font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)]"
-            >
-                View Full History
-            </a>
+            <div class="flex flex-wrap items-center gap-2.5">
+                @if ($recentScans->isNotEmpty())
+                    <button
+                        type="button"
+                        data-confidence-toggle
+                        aria-pressed="false"
+                        class="inline-flex min-h-11 items-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-3.5 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)]"
+                    >
+                        Show Confidence
+                    </button>
+                @endif
+                <a
+                    href="{{ route('history.index') }}"
+                    class="inline-flex min-h-11 items-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-4 text-sm font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)]"
+                >
+                    View Full History
+                </a>
+            </div>
         </div>
 
         @if ($recentScans->isEmpty())
@@ -200,7 +212,7 @@
                                     <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold {{ $isDetected ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'bg-[var(--sp-warn-bg)] text-[var(--sp-warn-text)]' }}">
                                         {{ $isDetected ? '#' . $scan->plasticType->resin_number . ' ' . $scan->plasticType->code : 'Not Detected' }}
                                     </span>
-                                    <span class="sp-tabular font-mono text-xs text-[var(--sp-ink-muted)]">{{ $pct }}% confidence</span>
+                                    <span data-confidence-display class="sp-tabular font-mono text-xs text-[var(--sp-ink-muted)]">{{ $pct }}% confidence</span>
                                 </div>
                                 <p class="mt-1 truncate text-sm font-semibold text-[var(--sp-ink)]">
                                     {{ $isDetected ? $scan->plasticType->full_name : 'No resin symbol above threshold' }}

@@ -10,7 +10,7 @@
             <p class="mt-1.5 text-sm text-[var(--sp-ink-muted)]">
                 Inspect previously scanned plastic symbols, filter by resin type, or remove stored entries.
             </p>
-            <p class="mt-2 text-xs text-[var(--sp-ink-muted)]">
+            <p class="mt-2 break-words text-xs text-[var(--sp-ink-muted)]">
                 Showing history for: <strong id="history-active-account" class="font-semibold text-[var(--sp-ink)]">{{ auth()->user()?->name ?? 'Guest' }}</strong>
                 <a href="{{ route('account.index') }}" class="ml-2 font-semibold text-[var(--sp-accent-text)] underline underline-offset-4 hover:text-[var(--sp-ink)]">
                     Switch account
@@ -39,15 +39,15 @@
 
     {{-- Filter & Utility Bar --}}
     <section aria-label="Filter scan history" class="flex flex-col gap-4 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 sm:flex-row sm:items-end sm:justify-between">
-        <form id="history-filter-form" method="GET" action="{{ route('history.index') }}" class="flex flex-col gap-2 sm:flex-row sm:items-end">
-            <div class="flex flex-col gap-2 sm:w-72">
+        <form id="history-filter-form" method="GET" action="{{ route('history.index') }}" class="flex w-full min-w-0 flex-col gap-2 sm:w-auto sm:flex-row sm:items-end">
+            <div class="flex w-full min-w-0 flex-col gap-2 sm:w-72">
                 <label for="history-type-filter" class="text-xs font-semibold text-[var(--sp-ink)]">
                     Filter by Plastic Resin Type
                 </label>
                 <select
                     id="history-type-filter"
                     name="type"
-                    class="min-h-11 rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] px-3 text-sm text-[var(--sp-ink)]"
+                    class="min-h-11 w-full max-w-full min-w-0 rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] px-3 text-sm text-[var(--sp-ink)]"
                 >
                     <option value="ALL" @selected($selectedType === 'ALL')>All Scan Results</option>
                     @foreach ($plastics as $code => $plastic)
@@ -79,7 +79,7 @@
                     Start by scanning a plastic packaging symbol with your camera or uploading an image.
                 </p>
             @else
-                <h2 class="text-base font-bold text-[var(--sp-ink)]">No scans match filter "{{ $selectedType }}"</h2>
+                <h2 class="break-words text-base font-bold text-[var(--sp-ink)]">No scans match filter "{{ $selectedType }}"</h2>
                 <p class="mt-1.5 max-w-lg text-sm leading-relaxed text-[var(--sp-ink-muted)]">
                     Clear the active filter to view your other saved scans.
                 </p>
@@ -118,7 +118,7 @@
                             class="h-full w-full object-cover transition-transform hover:scale-[1.02]"
                         >
                     </a>
-                    <div class="flex flex-1 flex-col justify-between gap-4 p-4">
+                    <div class="flex min-w-0 flex-1 flex-col justify-between gap-4 p-4">
                         <div>
                             <div class="flex items-center justify-between gap-2">
                                 <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold {{ $isDetected ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'bg-[var(--sp-warn-bg)] text-[var(--sp-warn-text)]' }}">

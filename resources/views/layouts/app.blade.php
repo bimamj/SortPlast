@@ -39,10 +39,10 @@
     </a>
 
     <header class="sticky top-0 z-30 border-b border-[var(--sp-border)] bg-[var(--sp-bg)]/95 backdrop-blur-sm">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
             <a
                 href="{{ route('home') }}"
-                class="inline-flex min-h-11 shrink-0 items-center rounded-md pr-2 transition-opacity hover:opacity-90"
+                class="inline-flex min-h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-90"
             >
                 <img
                     src="{{ asset('images/sortplast-logo-light.webp') }}"
@@ -51,7 +51,7 @@
                     height="333"
                     fetchpriority="high"
                     decoding="async"
-                    class="block h-8 w-auto dark:hidden sm:h-9"
+                    class="block h-7 w-auto dark:hidden sm:h-9"
                 >
                 <img
                     src="{{ asset('images/sortplast-logo-dark.webp') }}"
@@ -60,7 +60,7 @@
                     height="333"
                     fetchpriority="high"
                     decoding="async"
-                    class="hidden h-8 w-auto dark:block sm:h-9"
+                    class="hidden h-7 w-auto dark:block sm:h-9"
                 >
             </a>
 
@@ -88,18 +88,18 @@
                 </a>
             </nav>
 
-            <div class="flex items-center gap-2">
+            <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
                 <a
                     href="{{ route('account.index') }}"
                     data-account-nav-link
-                    class="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-2.5 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)] {{ request()->routeIs('account.index') ? 'ring-1 ring-[var(--sp-accent-text)]' : '' }}"
+                    class="inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-2 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)] sm:gap-2 sm:px-2.5 {{ request()->routeIs('account.index') ? 'ring-1 ring-[var(--sp-accent-text)]' : '' }}"
                     @if (request()->routeIs('account.index')) aria-current="page" @endif
                 >
                     <span
                         data-account-nav-initials
                         class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[var(--sp-forest)] font-mono text-[11px] font-bold text-[var(--sp-forest-ink)]"
                     >{{ $authInitials }}</span>
-                    <span data-account-nav-name class="max-w-28 truncate text-xs font-semibold">{{ $authUser ? $authUser->name : 'Sign In' }}</span>
+                    <span data-account-nav-name class="hidden min-[360px]:inline max-w-20 sm:max-w-28 truncate text-xs font-semibold">{{ $authUser ? $authUser->name : 'Sign In' }}</span>
                 </a>
 
                 <button
@@ -107,7 +107,7 @@
                     data-theme-toggle
                     aria-pressed="false"
                     aria-label="Toggle color theme"
-                    class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-3 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)] active:scale-[0.99]"
+                    class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-2.5 text-xs font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)] active:scale-[0.99] sm:px-3"
                 >
                     <span data-theme-icon aria-hidden="true" class="font-mono text-[11px]">LIGHT</span>
                     <span class="hidden sm:inline" data-theme-label>Theme</span>
@@ -123,7 +123,7 @@
         </div>
     </header>
 
-    <main id="main-content" class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <main id="main-content" class="mx-auto w-full max-w-6xl px-3.5 py-5 sm:px-6 sm:py-10">
         @yield('content')
     </main>
 
@@ -168,7 +168,7 @@
         <div class="mx-auto grid max-w-md grid-cols-4 gap-1.5">
             <a
                 href="{{ route('home') }}"
-                class="flex min-h-11 flex-col items-center justify-center rounded-md px-1.5 py-1 text-xs font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
+                class="flex min-h-11 min-w-0 flex-col items-center justify-center rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors sm:text-xs {{ request()->routeIs('home') ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
                 @if (request()->routeIs('home')) aria-current="page" @endif
             >
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mb-0.5 h-4 w-4">
@@ -177,32 +177,32 @@
                     <rect x="2.5" y="11.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.75" />
                     <rect x="11.5" y="11.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.75" />
                 </svg>
-                <span>Dashboard</span>
+                <span class="max-w-full truncate">Dashboard</span>
             </a>
             <a
                 href="{{ route('scan.create') }}"
-                class="flex min-h-11 flex-col items-center justify-center rounded-md px-1.5 py-1 text-xs font-semibold transition-colors {{ request()->routeIs('scan.create') ? 'bg-[var(--sp-accent)] text-[var(--sp-accent-ink)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
+                class="flex min-h-11 min-w-0 flex-col items-center justify-center rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors sm:text-xs {{ request()->routeIs('scan.create') ? 'bg-[var(--sp-accent)] text-[var(--sp-accent-ink)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
                 @if (request()->routeIs('scan.create')) aria-current="page" @endif
             >
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mb-0.5 h-4 w-4">
                     <path d="M3 6.5V4C3 3.44772 3.44772 3 4 3H6.5M13.5 3H16C16.5523 3 17 3.44772 17 4V6.5M17 13.5V16C17 16.5523 16.5523 17 16 17H13.5M6.5 17H4C3.44772 17 3 16.5523 3 16V13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                     <circle cx="10" cy="10" r="2.75" stroke="currentColor" stroke-width="1.75" />
                 </svg>
-                <span>Scan</span>
+                <span class="max-w-full truncate">Scan</span>
             </a>
             <a
                 href="{{ route('history.index') }}"
-                class="flex min-h-11 flex-col items-center justify-center rounded-md px-1.5 py-1 text-xs font-semibold transition-colors {{ request()->routeIs('history.index') || request()->routeIs('scans.show') ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
+                class="flex min-h-11 min-w-0 flex-col items-center justify-center rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors sm:text-xs {{ request()->routeIs('history.index') || request()->routeIs('scans.show') ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
                 @if (request()->routeIs('history.index')) aria-current="page" @endif
             >
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mb-0.5 h-4 w-4">
                     <path d="M4 5.5H16M4 10H16M4 14.5H11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
                 </svg>
-                <span>History</span>
+                <span class="max-w-full truncate">History</span>
             </a>
             <a
                 href="{{ route('account.index') }}"
-                class="flex min-h-11 flex-col items-center justify-center rounded-md px-1.5 py-1 text-xs font-semibold transition-colors {{ request()->routeIs('account.index') ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
+                class="flex min-h-11 min-w-0 flex-col items-center justify-center rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors sm:text-xs {{ request()->routeIs('account.index') ? 'bg-[var(--sp-accent-soft)] text-[var(--sp-accent-text)]' : 'text-[var(--sp-ink-muted)] hover:bg-[var(--sp-surface-alt)]' }}"
                 @if (request()->routeIs('account.index')) aria-current="page" @endif
             >
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mb-0.5 h-4 w-4">

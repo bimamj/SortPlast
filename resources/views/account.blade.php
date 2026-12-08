@@ -26,8 +26,8 @@
         @endphp
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            <section aria-label="Sign in or create an account" class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 sm:p-6 lg:col-span-7">
-                <div role="tablist" aria-label="Account access mode" class="inline-flex rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] p-1">
+            <section aria-label="Sign in or create an account" class="min-w-0 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 sm:p-6 lg:col-span-7">
+                <div role="tablist" aria-label="Account access mode" class="grid w-full grid-cols-2 rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] p-1 sm:inline-flex sm:w-auto">
                     <button
                         type="button"
                         role="tab"
@@ -35,7 +35,7 @@
                         aria-selected="{{ $activeAuthTab === 'signin' ? 'true' : 'false' }}"
                         aria-controls="panel-auth-signin"
                         data-auth-tab="signin"
-                        class="min-h-11 rounded px-4 text-sm font-semibold transition-colors {{ $activeAuthTab === 'signin' ? 'bg-[var(--sp-forest)] text-[var(--sp-forest-ink)]' : 'text-[var(--sp-ink-muted)] hover:text-[var(--sp-ink)]' }}"
+                        class="min-h-11 rounded px-3 text-center text-sm font-semibold transition-colors sm:px-4 {{ $activeAuthTab === 'signin' ? 'bg-[var(--sp-forest)] text-[var(--sp-forest-ink)]' : 'text-[var(--sp-ink-muted)] hover:text-[var(--sp-ink)]' }}"
                     >
                         Sign In
                     </button>
@@ -46,7 +46,7 @@
                         aria-selected="{{ $activeAuthTab === 'register' ? 'true' : 'false' }}"
                         aria-controls="panel-auth-register"
                         data-auth-tab="register"
-                        class="min-h-11 rounded px-4 text-sm font-semibold transition-colors {{ $activeAuthTab === 'register' ? 'bg-[var(--sp-forest)] text-[var(--sp-forest-ink)]' : 'text-[var(--sp-ink-muted)] hover:text-[var(--sp-ink)]' }}"
+                        class="min-h-11 rounded px-3 text-center text-sm font-semibold transition-colors sm:px-4 {{ $activeAuthTab === 'register' ? 'bg-[var(--sp-forest)] text-[var(--sp-forest-ink)]' : 'text-[var(--sp-ink-muted)] hover:text-[var(--sp-ink)]' }}"
                     >
                         Create Account
                     </button>
@@ -230,7 +230,7 @@
                 </div>
             </section>
 
-            <aside class="space-y-5 lg:col-span-5">
+            <aside class="min-w-0 space-y-5 lg:col-span-5">
                 <div class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5">
                     <h2 class="text-sm font-bold text-[var(--sp-ink)]">Current Session: Guest</h2>
                     <p class="mt-1 text-xs leading-relaxed text-[var(--sp-ink-muted)]">
@@ -271,16 +271,16 @@
         @endphp
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            <section aria-label="Active account details" class="space-y-6 lg:col-span-7">
-                <div class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-6">
+            <section aria-label="Active account details" class="min-w-0 space-y-6 lg:col-span-7">
+                <div class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 sm:p-6">
                     <div class="flex flex-wrap items-start justify-between gap-4">
-                        <div class="flex items-center gap-4">
+                        <div class="flex min-w-0 items-center gap-3.5 sm:gap-4">
                             <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[var(--sp-forest)] font-mono text-xl font-bold text-[var(--sp-forest-ink)]">
                                 {{ $userInitials }}
                             </div>
-                            <div>
-                                <h2 class="text-lg font-bold text-[var(--sp-ink)]">{{ $user->name }}</h2>
-                                <p class="font-mono text-xs text-[var(--sp-ink-muted)]">{{ $user->email }}</p>
+                            <div class="min-w-0">
+                                <h2 class="break-words text-lg font-bold text-[var(--sp-ink)]">{{ $user->name }}</h2>
+                                <p class="break-all font-mono text-xs text-[var(--sp-ink-muted)]">{{ $user->email }}</p>
                             </div>
                         </div>
                         <span class="rounded bg-[var(--sp-accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--sp-accent-text)]">
@@ -326,7 +326,7 @@
                     </div>
                 </div>
 
-                <div class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-6">
+                <div class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 sm:p-6">
                     <h2 class="text-sm font-bold text-[var(--sp-ink)]">Update Display Name</h2>
                     <form method="POST" action="{{ route('account.profile.update') }}" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
                         @csrf
@@ -359,7 +359,7 @@
                     @endif
                 </div>
 
-                <div class="rounded-lg border border-[var(--sp-error-border)] bg-[var(--sp-error-bg)]/50 p-5">
+                <div class="rounded-lg border border-[var(--sp-error-border)] bg-[var(--sp-error-bg)]/50 p-4 sm:p-5">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-sm font-bold text-[var(--sp-error-text)]">Delete Account</h2>
@@ -426,7 +426,7 @@
                 </div>
             </section>
 
-            <aside class="space-y-5 lg:col-span-5">
+            <aside class="min-w-0 space-y-5 lg:col-span-5">
                 <div class="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5">
                     <h2 class="text-sm font-bold text-[var(--sp-ink)]">Account Storage</h2>
                     <dl class="mt-3 space-y-2 text-xs">

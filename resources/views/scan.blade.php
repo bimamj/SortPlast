@@ -12,7 +12,7 @@
             </p>
         </div>
 
-        <div role="tablist" aria-label="Image input mode" class="inline-flex rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] p-1">
+        <div role="tablist" aria-label="Image input mode" class="grid w-full grid-cols-2 rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] p-1 sm:inline-flex sm:w-auto">
             <button
                 type="button"
                 role="tab"
@@ -20,7 +20,7 @@
                 aria-selected="true"
                 aria-controls="panel-mode-camera"
                 data-scan-mode="camera"
-                class="min-h-11 rounded px-4 text-sm font-semibold transition-colors bg-[var(--sp-forest)] text-[var(--sp-forest-ink)]"
+                class="min-h-11 rounded px-2.5 py-2 text-center text-xs font-semibold transition-colors sm:px-4 sm:text-sm bg-[var(--sp-forest)] text-[var(--sp-forest-ink)]"
             >
                 Live Camera
             </button>
@@ -31,7 +31,7 @@
                 aria-selected="false"
                 aria-controls="panel-mode-upload"
                 data-scan-mode="upload"
-                class="min-h-11 rounded px-4 text-sm font-semibold transition-colors text-[var(--sp-ink-muted)] hover:text-[var(--sp-ink)]"
+                class="min-h-11 rounded px-2.5 py-2 text-center text-xs font-semibold transition-colors sm:px-4 sm:text-sm text-[var(--sp-ink-muted)] hover:text-[var(--sp-ink)]"
             >
                 Upload from Gallery
             </button>
@@ -40,10 +40,10 @@
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         {{-- Left Column: Acquisition / Preview / Loading / Result Error --}}
-        <section class="space-y-5 lg:col-span-8" aria-label="Image capture and preview workspace">
+        <section class="min-w-0 space-y-5 lg:col-span-8" aria-label="Image capture and preview workspace">
             {{-- Mode 1: Live Camera Panel --}}
             <div id="panel-mode-camera" role="tabpanel" aria-labelledby="tab-mode-camera" class="space-y-4">
-                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--sp-border)] bg-[#0f1714] text-[#f2efe7]">
+                <div class="relative min-h-[300px] aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--sp-border)] bg-[#0f1714] text-[#f2efe7] sm:min-h-0">
                     <video
                         id="camera-video"
                         autoplay
@@ -58,39 +58,39 @@
                     <div
                         id="camera-guide-overlay"
                         aria-hidden="true"
-                        class="pointer-events-none absolute inset-0 flex items-center justify-center p-6"
+                        class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-4 sm:p-6"
                     >
-                        <div class="relative aspect-square w-48 max-w-[65%] border border-dashed border-[#58d69b]/80 sm:w-56">
+                        <div class="relative aspect-square w-36 max-w-[56%] border border-dashed border-[#58d69b]/80 sm:w-52">
                             <span class="absolute -top-0.5 -left-0.5 h-5 w-5 border-t-2 border-l-2 border-[#58d69b]"></span>
                             <span class="absolute -top-0.5 -right-0.5 h-5 w-5 border-t-2 border-r-2 border-[#58d69b]"></span>
                             <span class="absolute -bottom-0.5 -left-0.5 h-5 w-5 border-b-2 border-l-2 border-[#58d69b]"></span>
                             <span class="absolute -bottom-0.5 -right-0.5 h-5 w-5 border-b-2 border-r-2 border-[#58d69b]"></span>
-                            <span class="absolute inset-x-0 -bottom-7 text-center font-mono text-[11px] font-medium text-[#f2efe7]/90">
-                                Align symbol inside square
-                            </span>
                         </div>
+                        <span class="text-center font-mono text-[11px] font-medium text-[#f2efe7]/90">
+                            Align symbol inside square
+                        </span>
                     </div>
 
                     {{-- Idle / Permission Prompt Overlay --}}
                     <div
                         id="camera-idle-state"
-                        class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#101614]/90 p-6 text-center"
+                        class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#101614]/95 p-4 text-center sm:p-6"
                     >
                         <p class="max-w-sm text-sm leading-relaxed text-[#f2efe7]">
                             Camera stream is off. Start your device camera to align a plastic symbol, or switch to gallery upload.
                         </p>
-                        <div class="flex flex-wrap justify-center gap-3">
+                        <div class="flex w-full max-w-xs flex-col gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
                             <button
                                 type="button"
                                 id="btn-start-camera"
-                                class="inline-flex min-h-11 items-center rounded-md bg-[var(--sp-accent)] px-5 text-sm font-semibold text-[var(--sp-accent-ink)] hover:bg-[var(--sp-accent-hover)]"
+                                class="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--sp-accent)] px-5 text-sm font-semibold text-[var(--sp-accent-ink)] hover:bg-[var(--sp-accent-hover)]"
                             >
                                 Start Camera
                             </button>
                             <button
                                 type="button"
                                 data-switch-to-upload
-                                class="inline-flex min-h-11 items-center rounded-md border border-[#3a4a42] bg-[#18211e] px-4 text-sm font-semibold text-[#f2efe7] hover:bg-[#212e29]"
+                                class="inline-flex min-h-11 items-center justify-center rounded-md border border-[#3a4a42] bg-[#18211e] px-4 text-sm font-semibold text-[#f2efe7] hover:bg-[#212e29]"
                             >
                                 Upload Photo Instead
                             </button>
@@ -118,12 +118,12 @@
 
                 {{-- Camera Controls --}}
                 <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4">
-                    <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                         <button
                             type="button"
                             id="btn-capture-frame"
                             disabled
-                            class="inline-flex min-h-11 items-center rounded-md bg-[var(--sp-accent)] px-5 text-sm font-semibold text-[var(--sp-accent-ink)] transition-colors hover:bg-[var(--sp-accent-hover)] disabled:opacity-50"
+                            class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[var(--sp-accent)] px-5 text-sm font-semibold text-[var(--sp-accent-ink)] transition-colors hover:bg-[var(--sp-accent-hover)] disabled:opacity-50 sm:w-auto"
                         >
                             Capture Photo
                         </button>
@@ -131,7 +131,7 @@
                             type="button"
                             id="btn-switch-camera"
                             disabled
-                            class="inline-flex min-h-11 items-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] px-4 text-sm font-semibold text-[var(--sp-ink)] hover:bg-[var(--sp-surface-alt)] disabled:opacity-50"
+                            class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] px-4 text-sm font-semibold text-[var(--sp-ink)] hover:bg-[var(--sp-surface-alt)] disabled:opacity-50 sm:w-auto"
                         >
                             Switch Camera (Front / Rear)
                         </button>
@@ -262,14 +262,14 @@
                     <button
                         type="button"
                         id="btn-analyze-scan"
-                        class="inline-flex min-h-12 items-center rounded-md bg-[var(--sp-accent)] px-6 text-sm font-semibold text-[var(--sp-accent-ink)] hover:bg-[var(--sp-accent-hover)]"
+                        class="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[var(--sp-accent)] px-6 text-sm font-semibold text-[var(--sp-accent-ink)] hover:bg-[var(--sp-accent-hover)] sm:w-auto"
                     >
                         Analyze Plastic Sign
                     </button>
                     <button
                         type="button"
                         id="btn-retake-scan"
-                        class="inline-flex min-h-12 items-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-5 text-sm font-semibold text-[var(--sp-ink)] hover:bg-[var(--sp-surface-alt)]"
+                        class="inline-flex min-h-12 w-full items-center justify-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-5 text-sm font-semibold text-[var(--sp-ink)] hover:bg-[var(--sp-surface-alt)] sm:w-auto"
                     >
                         Retake / Choose Another
                     </button>
@@ -280,9 +280,9 @@
         </section>
 
         {{-- Right Column: Capture Tips + Frontend Simulation Controls --}}
-        <aside class="space-y-5 lg:col-span-4">
+        <aside class="min-w-0 space-y-5 lg:col-span-4">
             <div id="scan-account-banner" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] px-4 py-3 text-xs">
-                <span class="text-[var(--sp-ink-muted)]">
+                <span class="min-w-0 break-words text-[var(--sp-ink-muted)]">
                     Saving scans to: <strong id="scan-active-account" class="font-semibold text-[var(--sp-ink)]">{{ auth()->user()?->name ?? 'Guest' }}</strong>
                 </span>
                 <a href="{{ route('account.index') }}" class="font-semibold text-[var(--sp-accent-text)] underline underline-offset-4 hover:text-[var(--sp-ink)]">

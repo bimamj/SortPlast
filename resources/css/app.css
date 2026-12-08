@@ -68,8 +68,8 @@
         min-height: 100dvh;
         background-color: var(--sp-bg);
         color: var(--sp-ink);
-        overflow-x: hidden;
-        padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+        overflow-x: clip;
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
     }
 
     @media (min-width: 48rem) {

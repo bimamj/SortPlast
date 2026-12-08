@@ -6,7 +6,7 @@
 <div data-page="home" class="space-y-10 sm:space-y-14">
     {{-- Asymmetric Workspace Intro + Interactive 1-7 Resin Quick Reference --}}
     <section class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        <div class="space-y-5 lg:col-span-7">
+        <div class="min-w-0 space-y-5 lg:col-span-7">
             <h1 class="sp-heading-display font-bold text-[var(--sp-ink)]">
                 Identify plastic resin codes and sort packaging correctly.
             </h1>
@@ -14,16 +14,16 @@
                 Capture or upload a close-up of a molded recycling symbol (codes 1 through 7). SortPlast runs a two-stage cascade detector, identifies the polymer, and gives step-by-step household disposal guidance.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
+            <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                     href="{{ route('scan.create') }}"
-                    class="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--sp-accent)] px-6 text-sm font-semibold text-[var(--sp-accent-ink)] transition-colors hover:bg-[var(--sp-accent-hover)]"
+                    class="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[var(--sp-accent)] px-6 text-sm font-semibold text-[var(--sp-accent-ink)] transition-colors hover:bg-[var(--sp-accent-hover)] sm:w-auto"
                 >
                     Scan Packaging Now
                 </a>
                 <a
                     href="{{ route('history.index') }}"
-                    class="inline-flex min-h-12 items-center justify-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-5 text-sm font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)]"
+                    class="inline-flex min-h-12 w-full items-center justify-center rounded-md border border-[var(--sp-border)] bg-[var(--sp-surface)] px-5 text-sm font-semibold text-[var(--sp-ink)] transition-colors hover:bg-[var(--sp-surface-alt)] sm:w-auto"
                 >
                     View Scan History
                 </a>
@@ -33,11 +33,11 @@
         {{-- Interactive Resin Stamp Quick-Lookup Card --}}
         <aside
             aria-label="Resin identification quick reference"
-            class="sp-viewfinder-frame rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 sm:p-6 lg:col-span-5"
+            class="sp-viewfinder-frame min-w-0 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 pt-6 sm:p-6 lg:col-span-5"
         >
-            <div class="flex items-baseline justify-between gap-3 border-b border-[var(--sp-border)] pb-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[var(--sp-border)] pb-3">
                 <h2 class="text-sm font-bold text-[var(--sp-ink)]">Resin Code Reference (1 to 7)</h2>
-                <span class="font-mono text-xs text-[var(--sp-ink-muted)]">Select a code</span>
+                <span class="shrink-0 font-mono text-xs text-[var(--sp-ink-muted)]">Select a code</span>
             </div>
 
             <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Plastic resin codes">
@@ -60,8 +60,8 @@
             @endphp
             <div id="resin-preview-panel" class="mt-4 space-y-3 border-t border-[var(--sp-border)] pt-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <p id="resin-preview-name" class="text-base font-bold text-[var(--sp-ink)]">{{ $initialPlastic['full_name'] }}</p>
+                    <div class="min-w-0">
+                        <p id="resin-preview-name" class="break-words text-base font-bold text-[var(--sp-ink)]">{{ $initialPlastic['full_name'] }}</p>
                         <p id="resin-preview-code" class="font-mono text-xs text-[var(--sp-ink-muted)]">Resin Code #{{ $initialPlastic['resin_number'] }} ({{ $initialPlastic['code'] }})</p>
                     </div>
                     <span
@@ -89,7 +89,7 @@
                 Scan Overview
             </h2>
             <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--sp-ink-muted)]">
-                <span class="font-mono" id="home-store-label">Account: {{ auth()->user()?->name ?? 'Guest' }} (Supabase)</span>
+                <span class="min-w-0 break-words font-mono" id="home-store-label">Account: {{ auth()->user()?->name ?? 'Guest' }} (Supabase)</span>
                 <a href="{{ route('account.index') }}" id="home-account-link" class="font-semibold text-[var(--sp-accent-text)] underline underline-offset-4 hover:text-[var(--sp-ink)]">
                     Switch account
                 </a>

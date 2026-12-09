@@ -7,7 +7,7 @@ from django.test import TestCase
 from rest_framework.test import APIClient
 
 from .model_loader import get_model_bundle
-from .pipeline import apply_nms, extract_features, fuse_boxes_wbf, run_detection
+from .pipeline import apply_nms, compute_iou, extract_features, fuse_boxes_wbf, preprocess_image, propose_rois, run_detection
 
 
 class CascadeModelTests(TestCase):
@@ -77,3 +77,22 @@ class CascadeModelTests(TestCase):
         res = run_detection(large_img, bundle, conf_thresh=0.78)
         self.assertEqual(res['image_width'], 960)
         self.assertEqual(res['image_height'], 1280)
+
+    def test_low_contrast_embossed_region_generates_proposals(self):
+        bundle = get_model_bundle()
+
+        # Uniform canvas produces zero ROI candidates.
+        flat_bgr = np.full((640, 480, 3), 130, dtype=np.uint8)
+        flat_gray, flat_edges = preprocess_image(flat_bgr)
+        self.assertEqual(propose_rois(flat_gray, flat_edges, bundle['roi_cfg']), [])
+
+        # Subtle embossed triangle (~28% frame width) is still proposed.
+        embossed_bgr = np.full((640, 480, 3), 130, dtype=np.uint8)
+        tri = np.array([[240, 225], [175, 345], [305, 345]], dtype=np.int32)
+        cv2.polylines(embossed_bgr, [tri], isClosed=True, color=(148, 148, 148), thickness=6)
+        cv2.putText(embossed_bgr, '5', (224, 322), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (148, 148, 148), 4)
+
+        emb_gray, emb_edges = preprocess_image(embossed_bgr)
+        rois = propose_rois(emb_gray, emb_edges, bundle['roi_cfg'])
+        gt_box = [170, 220, 310, 355]
+        self.assertTrue(any(compute_iou(roi, gt_box) >= 0.35 for roi in rois))

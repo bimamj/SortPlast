@@ -125,29 +125,39 @@ def propose_rois(
     edges: np.ndarray,
     roi_cfg: dict[str, Any],
 ) -> list[list[int]]:
-    """Generate candidate regions using Canny closing contours, MSER grouping, and integral sliding windows."""
+    """Generate candidate regions using Canny/Sobel closing contours, MSER grouping, and integral sliding windows."""
     h, w = enhanced_gray.shape[:2]
     total_area = h * w
     min_side = min(h, w)
 
-    min_ar, max_ar = roi_cfg['aspect_ratio_range']
-    min_area = roi_cfg['min_area_ratio'] * total_area
-    max_area = roi_cfg['max_area_ratio'] * total_area
+    cfg_min_ar, cfg_max_ar = roi_cfg['aspect_ratio_range']
+    min_ar = min(float(cfg_min_ar), 0.70)
+    max_ar = max(float(cfg_max_ar), 1.50)
+    min_area = min(float(roi_cfg['min_area_ratio']), 0.025) * total_area
+    max_area = float(roi_cfg['max_area_ratio']) * total_area
+
+    # Preserve soft embossed reliefs where Canny misses weak plastic edges while flat backgrounds remain 0.
+    gx = cv2.Sobel(enhanced_gray, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(enhanced_gray, cv2.CV_32F, 0, 1, ksize=3)
+    mag = np.hypot(gx, gy)
+    sobel_thr = max(18.0, float(np.percentile(mag, 82)))
+    combined_edges = np.where((edges > 0) | (mag >= sobel_thr), 255, 0).astype(np.uint8)
 
     candidates: list[list[int]] = []
 
-    for k_size in (5, 11, 19):
-        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_size, k_size))
-        closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, kernel)
-        contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        for cnt in contours:
-            x, y, bw, bh = cv2.boundingRect(cnt)
-            area = bw * bh
-            if area < min_area or area > max_area:
-                continue
-            ar = bw / float(bh + 1e-7)
-            if min_ar <= ar <= max_ar:
-                candidates.append([x, y, x + bw, y + bh])
+    for edge_map in (edges, combined_edges):
+        for k_size in (5, 11, 19):
+            kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_size, k_size))
+            closed = cv2.morphologyEx(edge_map, cv2.MORPH_CLOSE, kernel)
+            contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for cnt in contours:
+                x, y, bw, bh = cv2.boundingRect(cnt)
+                area = bw * bh
+                if area < min_area or area > max_area:
+                    continue
+                ar = bw / float(bh + 1e-7)
+                if min_ar <= ar <= max_ar:
+                    candidates.append([x, y, x + bw, y + bh])
 
     try:
         mser = cv2.MSER_create()
@@ -175,12 +185,13 @@ def propose_rois(
     except Exception:
         pass
 
-    edge_bin = (edges > 0).astype(np.uint8)
+    edge_bin = (combined_edges > 0).astype(np.uint8)
     edge_ii = cv2.integral(edge_bin)
 
+    scales = sorted(set(list(roi_cfg['sliding_scales']) + [0.24, 0.32]))
     sw_boxes: list[list[int]] = []
     sw_densities: list[float] = []
-    for scale in roi_cfg['sliding_scales']:
+    for scale in scales:
         base_win = max(24, int(min_side * scale))
         ars = roi_cfg['sliding_ars'] if scale >= 0.25 else [1.0]
         for ar in ars:
@@ -210,10 +221,12 @@ def propose_rois(
 
     if sw_boxes:
         dens_arr = np.array(sw_densities, dtype=np.float32)
-        min_dens = max(0.015, float(np.percentile(dens_arr, 30)))
-        for box, d in zip(sw_boxes, dens_arr):
-            if d >= min_dens:
-                candidates.append(box)
+        min_dens = max(0.015, float(np.percentile(dens_arr, 35)))
+        kept_idx = np.where(dens_arr >= min_dens)[0]
+        if len(kept_idx) > 850:
+            kept_idx = kept_idx[np.argsort(dens_arr[kept_idx])[::-1][:850]]
+        for idx in kept_idx:
+            candidates.append(sw_boxes[int(idx)])
 
     seen = set()
     unique_cands: list[list[int]] = []
